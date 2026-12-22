@@ -13,11 +13,12 @@ Official one-page website for Raed Ali Alharbi Consultancy (Riyadh, Saudi Arabia
 | `styles.css` | Colors, fonts, layout, and responsive rules. |
 | `script.js` | Mobile menu, active navigation link, and scroll reveal. |
 | `favicon.svg` | The "RA" icon shown in browser tabs. |
+| `.github/workflows/deploy.yml` | Deploys the site to Cloudflare Pages on every push to `main`. |
 
 ## How to edit the site
 
 1. Open `index.html` and change the text directly. Each section is marked with a comment, for example `<!-- ============ SERVICES ============ -->`.
-2. Phone, WhatsApp, and email links use `tel:`, and `mailto:` — update them in the **Contact** section and in the hero buttons if they change.
+2. Phone and email links use `tel:` and `mailto:` — update them in the **Contact** section and in the hero buttons if they change.
 3. Colors and spacing are at the top of `styles.css` in `:root`.
 4. To preview locally, open `index.html` in a browser, or run a local server from this folder:
    ```bash
@@ -27,8 +28,16 @@ Official one-page website for Raed Ali Alharbi Consultancy (Riyadh, Saudi Arabia
 
 ## How to publish changes
 
-- **Automatic (recommended):** commit and push to the `main` branch of the GitHub repository. Cloudflare Pages deploys the new version automatically when the repository is connected in the Cloudflare dashboard (Workers & Pages → the project → Settings → Builds & deployments → Connect to Git: owner `Ralharbi87`, repository `raed-alharbi-consultancy`, branch `main`, no build command, output directory `/`).
-- **Manual:** open the Cloudflare dashboard → Workers & Pages → `raed-alharbi-consultancy` → Create deployment → upload this folder.
+**Automatic:** commit and push to the `main` branch on GitHub. GitHub Actions runs the workflow `.github/workflows/deploy.yml` and deploys the site to Cloudflare Pages. The live site updates in about one minute.
+
+You can also start a deploy by hand: GitHub → the repository → **Actions** → **Deploy to Cloudflare Pages** → **Run workflow**.
+
+**How it works:**
+- The workflow uploads `index.html`, `styles.css`, `script.js`, `favicon.svg` (and any other site files except README and hidden folders) to the Cloudflare Pages project `raed-alharbi-consultancy`.
+- It signs in to Cloudflare with the GitHub Actions secret `CLOUDFLARE_API_TOKEN`. That secret holds a Cloudflare API token named "GitHub Actions - raed-alharbi-consultancy" with **Pages Write** permission for this account only.
+- To rotate the token: create a new Cloudflare API token with **Cloudflare Pages: Edit** for the account, then update the `CLOUDFLARE_API_TOKEN` secret in GitHub → Settings → Secrets and variables → Actions.
+
+Note: Cloudflare Pages does not allow changing this project (created by direct upload) to a Git-connected project. The GitHub Actions workflow is the supported way to deploy this project from GitHub.
 
 ## Custom domain
 
